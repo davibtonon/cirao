@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="CIRAO Actions" name="https://purl.org/cirao/actions" uri="../cirao_actions/cirao_actions.ttl"/>
+    <uri id="CIRAO Core" name="https://purl.org/cirao/core" uri="../core/cirao_core.ttl"/>
+    <uri id="gUFO Local" name="http://purl.org/nemo/gufo#/1.0.0" uri="../core/gufo.ttl"/>
+    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public"/>
+</catalog>

@@ -1,0 +1,132 @@
+@prefix : <https://purl.org/cirao/incidents#> .
+@prefix mitre: <https://purl.org/cirao/mitre#> .
+@prefix inc: <https://purl.org/cirao/incidents#> .
+@prefix act: <https://purl.org/cirao/actions#> .
+@prefix core: <https://purl.org/cirao/core#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://purl.org/cirao/incidents> .
+
+<https://purl.org/cirao/incidents> rdf:type owl:Ontology ;
+    owl:imports <https://purl.org/cirao/actions> ;
+    rdfs:label "CIRAO Incident Taxonomy"@en .
+
+# ==============================================================================
+# 1. BASES DE CONHECIMENTO (KnowledgeBase)
+# ==============================================================================
+
+mitre:MITRE_ATTACK rdf:type owl:NamedIndividual, core:ATTACK ;
+    rdfs:label "MITRE ATT&CK Enterprise"@en .
+
+mitre:MITRE_D3FEND rdf:type owl:NamedIndividual, core:D3FEND ;
+    rdfs:label "MITRE D3FEND"@en .
+
+# ==============================================================================
+# 2. TÁTICAS E TÉCNICAS OFENSIVAS (MITRE ATT&CK)
+# ==============================================================================
+
+mitre:TA0011_CommandAndControl rdf:type owl:NamedIndividual, core:OffensiveTactics ;
+    core:definedInATTACK mitre:MITRE_ATTACK ;
+    rdfs:label "TA0011 - Command and Control"@en .
+
+mitre:TA0005_DefenseEvasion rdf:type owl:NamedIndividual, core:OffensiveTactics ;
+    core:definedInATTACK mitre:MITRE_ATTACK ;
+    rdfs:label "TA0005 - Defense Evasion"@en .
+
+mitre:T1071_001_WebProtocols rdf:type owl:NamedIndividual, core:OffensiveTechniques ;
+    core:enabledByOffensiveTactic mitre:TA0011_CommandAndControl ;
+    core:classifiedUnder inc:AndromedaBotnetCase ;
+    rdfs:label "T1071.001 - Application Layer Protocol: Web Protocols"@en .
+
+mitre:T1027_ObfuscatedFiles rdf:type owl:NamedIndividual, core:OffensiveTechniques ;
+    core:enabledByOffensiveTactic mitre:TA0005_DefenseEvasion ;
+    core:classifiedUnder inc:AndromedaBotnetCase ;
+    rdfs:label "T1027 - Obfuscated Files or Information"@en .
+
+# ==============================================================================
+# 3. TÁTICAS E TÉCNICAS DEFENSIVAS (MITRE D3FEND)
+# ==============================================================================
+
+mitre:D3_Isolate rdf:type owl:NamedIndividual, core:DefensiveTactics ;
+    core:definedInD3FEND mitre:MITRE_D3FEND ;
+    rdfs:label "Isolate"@en .
+
+mitre:D3_Evict rdf:type owl:NamedIndividual, core:DefensiveTactics ;
+    core:definedInD3FEND mitre:MITRE_D3FEND ;
+    rdfs:label "Evict"@en .
+
+mitre:D3_Detect rdf:type owl:NamedIndividual, core:DefensiveTactics ;
+    core:definedInD3FEND mitre:MITRE_D3FEND ;
+    rdfs:label "Detect"@en .
+
+mitre:D3_Harden rdf:type owl:NamedIndividual, core:DefensiveTactics ;
+    core:definedInD3FEND mitre:MITRE_D3FEND ;
+    rdfs:label "Harden"@en .
+
+mitre:D3_NTF_NetworkTrafficFiltering rdf:type owl:NamedIndividual, core:DefensiveTechniques ;
+    core:enabledByDefensiveTactic mitre:D3_Isolate ;
+    core:mitigates mitre:T1071_001_WebProtocols ;
+    rdfs:label "D3-NTF - Network Traffic Filtering"@en .
+
+mitre:D3_FE_FileEviction rdf:type owl:NamedIndividual, core:DefensiveTechniques ;
+    core:enabledByDefensiveTactic mitre:D3_Evict ;
+    core:mitigates mitre:T1027_ObfuscatedFiles ;
+    rdfs:label "D3-FE - File Eviction"@en .
+
+mitre:D3_NTA_NetworkTrafficAnalysis rdf:type owl:NamedIndividual, core:DefensiveTechniques ;
+    core:enabledByDefensiveTactic mitre:D3_Detect ;
+    core:mitigates mitre:T1071_001_WebProtocols ;
+    rdfs:label "D3-NTA - Network Traffic Analysis"@en .
+
+mitre:D3_SU_SoftwareUpdate rdf:type owl:NamedIndividual, core:DefensiveTechniques ;
+    core:enabledByDefensiveTactic mitre:D3_Harden ;
+    rdfs:label "D3-SU - Software Update"@en .
+
+mitre:D3_FA_FileAnalysis rdf:type owl:NamedIndividual, core:DefensiveTechniques ;
+    core:enabledByDefensiveTactic mitre:D3_Detect ;
+    rdfs:label "D3-FA - File Analysis"@en .
+
+# ==============================================================================
+# 4. VÍNCULO DAS AÇÕES COM AS TÉCNICAS DEFENSIVAS (core:basedOn)
+# ==============================================================================
+
+act:Block core:basedOn mitre:D3_NTF_NetworkTrafficFiltering .
+act:Unblock core:basedOn mitre:D3_NTF_NetworkTrafficFiltering .
+act:Remove core:basedOn mitre:D3_FE_FileEviction .
+act:Monitor core:basedOn mitre:D3_NTA_NetworkTrafficAnalysis .
+act:Update core:basedOn mitre:D3_SU_SoftwareUpdate .
+act:Scan core:basedOn mitre:D3_FA_FileAnalysis .
+act:Analyse core:basedOn mitre:D3_FA_FileAnalysis .
+
+# ==============================================================================
+# 5. HIERARQUIA DE INCIDENTES (gUFO SubKinds) E INSTÂNCIA DO CENÁRIO
+# ==============================================================================
+
+inc:MalwareInfection rdf:type owl:Class, owl:NamedIndividual, gufo:SubKind ;
+    rdfs:subClassOf core:Incident ;
+    rdfs:label "Malware Infection"@en .
+
+inc:BotnetIncident rdf:type owl:Class, owl:NamedIndividual, gufo:SubKind ;
+    rdfs:subClassOf inc:MalwareInfection ;
+    rdfs:label "Botnet Incident"@en ;
+    rdfs:comment "Compromise of a host or workstation by botnet malware establishing Command and Control (C&C) communication."@en ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Collect ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Analyse ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Identify ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Block ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Open ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Remove ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Update ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Scan ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Guide ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Monitor ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Unblock ] ,
+        [ rdf:type owl:Restriction ; owl:onProperty core:hasAction ; owl:someValuesFrom act:Communicate ] .
+
+# Instância concreta do incidente (pertence a gufo:Individual, sem conflitar com gufo:SubKind)
+inc:AndromedaBotnetCase rdf:type owl:NamedIndividual, inc:BotnetIncident ;
+    rdfs:label "Avalanche Andromeda Botnet Incident (CPD)"@en ;
+    rdfs:comment "Workstation in CPD infected with Avalanche Andromeda communicating with a C&C server in the Russian Federation."@en .

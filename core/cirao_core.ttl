@@ -1,0 +1,362 @@
+@prefix : <https://purl.org/cirao/core#> .
+@prefix core: <https://purl.org/cirao/core#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <https://purl.org/cirao/core> .
+
+<https://purl.org/cirao/core> rdf:type owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#/1.0.0> ;
+    rdfs:label "CIRAO Core Ontology"@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://purl.org/cirao/core#addressesIncident
+core:addressesIncident rdf:type owl:ObjectProperty ;
+                       rdfs:domain core:ActionResponse ;
+                       rdfs:range core:Incident ;
+                       rdfs:label "addressesIncident"@en .
+
+
+###  https://purl.org/cirao/core#basedOn
+core:basedOn rdf:type owl:ObjectProperty ;
+             rdfs:domain core:ActionResponse ;
+             rdfs:range core:DefensiveTechniques ;
+             rdfs:label "basedOn"@en .
+
+
+###  https://purl.org/cirao/core#belongsToPhase
+core:belongsToPhase rdf:type owl:ObjectProperty ;
+                    rdfs:domain core:ActionResponse ;
+                    rdfs:range core:IncidentResponsePhase ;
+                    rdfs:label "belongsToPhase"@en .
+
+
+###  https://purl.org/cirao/core#classifiedUnder
+core:classifiedUnder rdf:type owl:ObjectProperty ;
+                     rdfs:domain core:OffensiveTechniques ;
+                     rdfs:range core:Incident ;
+                     rdfs:label "classifiedUnder"@en .
+
+
+###  https://purl.org/cirao/core#definedIn
+core:definedIn rdf:type owl:ObjectProperty ;
+               rdfs:domain core:Artifact ;
+               rdfs:range core:D3FEND ;
+               rdfs:label "definedIn "@en .
+
+
+###  https://purl.org/cirao/core#definedInATTACK
+core:definedInATTACK rdf:type owl:ObjectProperty ;
+                     rdfs:domain core:OffensiveTactics ;
+                     rdfs:range core:ATTACK ;
+                     rdfs:label "definedInATTACK"@en .
+
+
+###  https://purl.org/cirao/core#definedInD3FEND
+core:definedInD3FEND rdf:type owl:ObjectProperty ;
+                     rdfs:domain core:DefensiveTactics ;
+                     rdfs:range core:D3FEND ;
+                     rdfs:label "definedInD3FEND"@en .
+
+
+###  https://purl.org/cirao/core#enabledByDefensiveTactic
+core:enabledByDefensiveTactic rdf:type owl:ObjectProperty ;
+                              rdfs:domain core:DefensiveTechniques ;
+                              rdfs:range core:DefensiveTactics ;
+                              rdfs:label "enabledByDefensiveTactic"@en .
+
+
+###  https://purl.org/cirao/core#enabledByOffensiveTactic
+core:enabledByOffensiveTactic rdf:type owl:ObjectProperty ;
+                              rdfs:domain core:OffensiveTechniques ;
+                              rdfs:range core:OffensiveTactics ;
+                              rdfs:label "enabledByOffensiveTactic"@en .
+
+
+###  https://purl.org/cirao/core#hasBenefactive
+core:hasBenefactive rdf:type owl:ObjectProperty ;
+                    rdfs:domain core:ActionResponse ;
+                    rdfs:range core:Benefactive ;
+                    rdfs:label "hasBenefactive"@en .
+
+###  https://purl.org/cirao/core#hasHow
+core:hasHow rdf:type owl:ObjectProperty ;
+            rdfs:domain core:ActionResponse ;
+            rdfs:range core:How ;
+            rdfs:label "hasHow"@en .
+
+
+###  https://purl.org/cirao/core#hasPurpose
+core:hasPurpose rdf:type owl:ObjectProperty ;
+                rdfs:domain core:ActionResponse ;
+                rdfs:range core:Purpose ;
+                rdfs:label "hasPurpose"@en .
+
+
+###  https://purl.org/cirao/core#hasTarget
+core:hasTarget rdf:type owl:ObjectProperty ;
+               rdfs:domain core:ActionResponse ;
+               rdfs:range core:Target ;
+               rdfs:label "hasTarget"@en .
+
+
+###  https://purl.org/cirao/core#hasTemporal
+core:hasTemporal rdf:type owl:ObjectProperty ;
+                 rdfs:domain core:ActionResponse ;
+                 rdfs:range core:Temporal ;
+                 rdfs:label "hasTemporal"@en .
+
+
+###  https://purl.org/cirao/core#hasWhere
+core:hasWhere rdf:type owl:ObjectProperty ;
+              rdfs:domain core:ActionResponse ;
+              rdfs:range core:Where ;
+              rdfs:label "hasWhere"@en .
+
+
+###  https://purl.org/cirao/core#mitigates
+core:mitigates rdf:type owl:ObjectProperty ;
+               rdfs:domain core:DefensiveTechniques ;
+               rdfs:range core:OffensiveTechniques ;
+               rdfs:label "mitigates"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://purl.org/cirao/core#ATTACK
+core:ATTACK rdf:type owl:Class ;
+            rdfs:subClassOf core:KnowledgeBase .
+
+
+###  https://purl.org/cirao/core#ActionResponse
+core:ActionResponse rdf:type owl:Class ;
+                    rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#Artifact
+core:Artifact rdf:type owl:Class ;
+              rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#Benefactive
+core:Benefactive rdf:type owl:Class ;
+                 rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#D3FEND
+core:D3FEND rdf:type owl:Class ;
+            rdfs:subClassOf core:KnowledgeBase .
+
+
+###  https://purl.org/cirao/core#DefensiveTactics
+core:DefensiveTactics rdf:type owl:Class ;
+                      rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#DefensiveTechniques
+core:DefensiveTechniques rdf:type owl:Class ;
+                         rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#How
+core:How rdf:type owl:Class ;
+         rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#Incident
+core:Incident rdf:type owl:Class ;
+              rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#IncidentResponsePhase
+core:IncidentResponsePhase rdf:type owl:Class ;
+                           rdfs:subClassOf gufo:ConcreteIndividualType .
+
+
+###  https://purl.org/cirao/core#KnowledgeBase
+core:KnowledgeBase rdf:type owl:Class ;
+                   rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#OffensiveTactics
+core:OffensiveTactics rdf:type owl:Class ;
+                      rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#OffensiveTechniques
+core:OffensiveTechniques rdf:type owl:Class ;
+                         rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#Purpose
+core:Purpose rdf:type owl:Class ;
+             rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#Target
+core:Target rdf:type owl:Class ;
+            rdfs:subClassOf core:Artifact .
+
+
+###  https://purl.org/cirao/core#Temporal
+core:Temporal rdf:type owl:Class ;
+              rdfs:subClassOf gufo:FunctionalComplex .
+
+
+###  https://purl.org/cirao/core#Where
+core:Where rdf:type owl:Class ;
+           rdfs:subClassOf core:Artifact .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://purl.org/cirao/core#ATTACK
+core:ATTACK rdf:type owl:NamedIndividual ,
+                     gufo:Kind .
+
+
+###  https://purl.org/cirao/core#ActionResponse
+core:ActionResponse rdf:type owl:NamedIndividual ,
+                             gufo:Kind .
+
+
+###  https://purl.org/cirao/core#Artifact
+core:Artifact rdf:type owl:NamedIndividual ,
+                       gufo:Kind .
+
+
+###  https://purl.org/cirao/core#Benefactive
+core:Benefactive rdf:type owl:NamedIndividual ,
+                          gufo:Kind .
+
+
+###  https://purl.org/cirao/core#D3FEND
+core:D3FEND rdf:type owl:NamedIndividual ,
+                     gufo:Kind .
+
+
+###  https://purl.org/cirao/core#DefensiveTactics
+core:DefensiveTactics rdf:type owl:NamedIndividual ,
+                               gufo:Kind .
+
+
+###  https://purl.org/cirao/core#DefensiveTechniques
+core:DefensiveTechniques rdf:type owl:NamedIndividual ,
+                                  gufo:Kind .
+
+
+###  https://purl.org/cirao/core#How
+core:How rdf:type owl:NamedIndividual ,
+                  gufo:Kind .
+
+
+###  https://purl.org/cirao/core#Incident
+core:Incident rdf:type owl:NamedIndividual ,
+                       gufo:Kind .
+
+
+###  https://purl.org/cirao/core#IncidentResponsePhase
+core:IncidentResponsePhase rdf:type owl:NamedIndividual .
+
+
+###  https://purl.org/cirao/core#KnowledgeBase
+core:KnowledgeBase rdf:type owl:NamedIndividual ,
+                            gufo:Category .
+
+
+###  https://purl.org/cirao/core#OffensiveTactics
+core:OffensiveTactics rdf:type owl:NamedIndividual ,
+                               gufo:Kind .
+
+
+###  https://purl.org/cirao/core#OffensiveTechniques
+core:OffensiveTechniques rdf:type owl:NamedIndividual ,
+                                  gufo:Kind .
+
+
+###  https://purl.org/cirao/core#Purpose
+core:Purpose rdf:type owl:NamedIndividual ,
+                      gufo:Kind .
+
+
+###  https://purl.org/cirao/core#Target
+core:Target rdf:type owl:NamedIndividual ,
+                     gufo:Role .
+
+
+###  https://purl.org/cirao/core#Temporal
+core:Temporal rdf:type owl:NamedIndividual ,
+                       gufo:Kind .
+
+
+###  https://purl.org/cirao/core#Where
+core:Where rdf:type owl:NamedIndividual ,
+                    gufo:Role .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+core:ATTACK rdfs:label "ATTACK"@en .
+
+
+core:ActionResponse rdfs:label "ActionResponse"@en .
+
+
+core:Artifact rdfs:label "Artifact"@en .
+
+
+core:Benefactive rdfs:label "Benefactive"@en .
+
+
+core:D3FEND rdfs:label "D3FEND"@en .
+
+
+core:DefensiveTactics rdfs:label "DefensiveTactics"@en .
+
+
+core:DefensiveTechniques rdfs:label "DefensiveTechniques"@en .
+
+
+core:How rdfs:label "How"@en .
+
+
+core:Incident rdfs:label "Incident"@en .
+
+
+core:IncidentResponsePhase rdfs:label "IncidentResponsePhase"@en .
+
+
+core:KnowledgeBase rdfs:label "KnowledgeBase"@en .
+
+
+core:OffensiveTactics rdfs:label "OffensiveTactics"@en .
+
+
+core:OffensiveTechniques rdfs:label "OffensiveTechniques"@en .
+
+
+core:Purpose rdfs:label "Purpose"@en .
+
+
+core:Target rdfs:label "Target"@en .
+
+
+core:Temporal rdfs:label "Temporal"@en .
+
+
+core:Where rdfs:label "Where"@en .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

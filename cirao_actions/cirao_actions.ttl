@@ -1,0 +1,332 @@
+@prefix : <https://purl.org/cirao/actions#> .
+@prefix act: <https://purl.org/cirao/actions#> .
+@prefix core: <https://purl.org/cirao/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://purl.org/cirao/actions> .
+
+<https://purl.org/cirao/actions> rdf:type owl:Ontology ;
+    owl:imports <https://purl.org/cirao/core> ;
+    rdfs:label "CIRAO Actions Vocabulary"@en .
+
+# ==============================================================================
+# SUBCLASSES DE AÇÃO (Verbos Canônicos herdando de core:ActionResponse)
+# ==============================================================================
+
+act:Collect rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Collect"@en ;
+    core:belongsToPhase act:DetectionAndAnalysisPhase ;
+    core:hasTarget act:IncidentInformation ;
+    core:hasWhere act:OperatingSystem, act:Host .
+
+act:Analyze rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Analyze"@en ;
+    core:belongsToPhase act:DetectionAndAnalysisPhase ;
+    core:hasTarget act:IncidentInformation ;
+    core:hasWhere act:Host ;
+    core:hasPurpose act:IdentifyIncident .
+
+act:Create rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Create"@en ;
+    core:hasTarget act:StrongPasswords ;
+    core:hasWhere act:AdministrativeAccounts .
+
+act:Check rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Check"@en ;
+    core:hasTarget act:MaliciousScripts ;
+    core:hasTemporal act:Startup ;
+    core:hasWhere act:OperatingSystem .
+
+act:Remove rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Remove"@en ;
+    core:belongsToPhase act:EradicationPhase ;
+    core:hasTarget act:MaliciousScripts, act:Malware ;
+    core:hasTemporal act:Startup ;
+    core:hasWhere act:OperatingSystem, act:Host .
+
+act:Revoke rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Revoke"@en ;
+    core:hasTarget act:Privileges ;
+    core:hasWhere act:AffectedAccount .
+
+act:Update rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Update"@en ;
+    core:belongsToPhase act:EradicationPhase ;
+    core:hasTarget act:Application, act:OperatingSystem, act:AntivirusTarget ;
+    core:hasWhere act:OperatingSystem, act:Host .
+
+act:Enable rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Enable"@en ;
+    core:hasTarget act:Firewall ;
+    core:hasWhere act:OperatingSystem .
+
+act:Add rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Add"@en ;
+    core:hasTarget act:FirewallPolicy ;
+    core:hasWhere act:OperatingSystem .
+
+act:Restrict rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Restrict"@en ;
+    core:hasTarget act:Connections ;
+    core:hasWhere act:ServicePort .
+
+act:Block rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Block"@en ;
+    core:belongsToPhase act:ContainmentPhase ;
+    core:hasTarget act:ExternalAccess, act:MalwareControllerIP, act:InternetAccess ;
+    core:hasWhere act:Application, act:BorderFirewall .
+
+act:Communicate rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Communicate"@en ;
+    core:belongsToPhase act:PostIncidentActivityPhase ;
+    core:hasTarget act:IncidentResolution ;
+    core:hasBenefactive act:CAIS .
+
+act:Identify rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Identify"@en ;
+    core:belongsToPhase act:DetectionAndAnalysisPhase ;
+    core:hasTarget act:Equipment .
+
+act:Open rdf:type owl:NamedIndividual, owl:Class ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Open"@en ;
+    core:belongsToPhase act:ContainmentPhase ;
+    core:hasTarget act:Ticket ;
+    core:hasWhere act:UserSupportCenter .
+
+act:Scan rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Scan"@en ;
+    core:belongsToPhase act:DetectionAndAnalysisPhase ;
+    core:hasTarget act:Host ;
+    core:hasHow act:AntivirusInstrument .
+
+act:Guide rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Guide"@en ;
+    core:belongsToPhase act:PostIncidentActivityPhase ;
+    core:hasTarget act:User ;
+    core:hasWhere act:InternetSecurityBooklet ;
+    core:hasHow act:Guidelines .
+
+act:Monitor rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Monitor"@en ;
+    core:belongsToPhase act:RecoveryPhase ;
+    core:hasTarget act:Workstation ;
+    core:hasWhere act:Subnet ;
+    core:hasPurpose act:CheckingBotnet .
+
+act:Unblock rdf:type owl:Class, owl:NamedIndividual ;
+    rdfs:subClassOf core:ActionResponse ;
+    rdfs:label "Unblock"@en ;
+    core:belongsToPhase act:RecoveryPhase ;
+    core:hasTarget act:Host ;
+    core:hasWhere act:BorderFirewall .
+
+# ==============================================================================
+# SUBCLASSES DE TARGET (Alvos das ações core:TARGET)
+# ==============================================================================
+
+act:MaliciousScripts rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "MaliciousScripts"@en .
+
+act:IncidentInformation rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "IncidentInformation"@en .
+
+act:StrongPasswords rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "StrongPasswords"@en .
+
+act:Privileges rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Privileges"@en .
+
+act:Application rdf:type owl:Class, owl:NamedIndividual, core:Target, core:Where ;
+    rdfs:subClassOf core:Target, core:Where ;
+    rdfs:label "Application"@en .
+
+act:Firewall rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Firewall"@en .
+
+act:FirewallPolicy rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "FirewallPolicy"@en .
+
+act:Connections rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Connections"@en .
+
+act:ExternalAccess rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "ExternalAccess"@en .
+
+act:IncidentResolution rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "IncidentResolution"@en .
+
+
+act:Host rdf:type owl:Class, owl:NamedIndividual, core:Target, core:Where ;
+    rdfs:subClassOf core:Target, core:Where ;
+    rdfs:label "Host"@en .
+
+act:Equipment rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Equipment"@en .
+
+act:MalwareControllerIP rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Malware Controller IP"@en .
+
+act:InternetAccess rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Internet Access"@en .
+
+act:Ticket rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Ticket"@en .
+
+act:Malware rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Malware"@en .
+
+act:AntivirusTarget rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Antivirus"@en .
+
+act:User rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "User"@en .
+
+act:Workstation rdf:type owl:Class, owl:NamedIndividual, core:Target ;
+    rdfs:subClassOf core:Target ;
+    rdfs:label "Workstation"@en .
+
+# ==============================================================================
+# SUBCLASSES DE WHERE (Alvos das ações core:WHERE)
+# ==============================================================================
+
+act:OperatingSystem rdf:type owl:Class, owl:NamedIndividual, core:Target, core:Where ;
+    rdfs:subClassOf core:Target, core:Where ;
+    rdfs:label "Operating System"@en .
+
+act:AdministrativeAccounts rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "AdministrativeAccounts"@en .
+
+act:AffectedAccount rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "AffectedAccount"@en .
+
+act:ServicePort rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "ServicePort"@en .
+
+act:Application rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "Application"@en .
+act:BorderFirewall rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "Border Firewall"@en .
+
+act:UserSupportCenter rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "User Support Center"@en .
+
+act:InternetSecurityBooklet rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "Internet Security Booklet"@en .
+
+act:Subnet rdf:type owl:Class, owl:NamedIndividual, core:Where ;
+    rdfs:subClassOf core:Where ;
+    rdfs:label "Subnet"@en .
+
+
+# ==============================================================================
+# SUBCLASSES DE TEMPORAL (Alvos das ações core:TEMPORAL)
+# ==============================================================================
+
+act:Startup  rdf:type owl:Class ;
+    rdfs:subClassOf core:Temporal ;
+    rdfs:label "Application"@en .
+
+
+# ==============================================================================
+# SUBCLASSES DE BENEFACTIVE (Alvos das ações core:BENEFACTIVE)
+# ==============================================================================
+
+act:CAIS rdf:type owl:Class, owl:NamedIndividual, core:Benefactive ;
+    rdfs:subClassOf core:Benefactive ;
+    rdfs:label "CAIS"@en .
+
+
+# ==============================================================================
+# SUBCLASSES DE How (Alvos das ações core:How)
+# ==============================================================================
+
+act:AntivirusInstrument rdf:type owl:Class, owl:NamedIndividual, core:How ;
+    rdfs:subClassOf core:How ;
+    rdfs:label "Antivirus"@en .
+
+act:Guidelines rdf:type owl:Class, owl:NamedIndividual, core:How ;
+    rdfs:subClassOf core:How ;
+    rdfs:label "Guidelines"@en .
+
+
+# ==============================================================================
+# SUBCLASSES DE How (Alvos das ações core:How)
+# ==============================================================================
+
+# act:IdentifyIncident rdf:type owl:NamedIndividual, core:Purpose ;
+#     rdfs:label "To identify the incident"@en .
+
+# act:CheckingBotnet rdf:type owl:NamedIndividual, core:Purpose ;
+#     rdfs:label "Checking botnet"@en .
+
+act:IdentifyIncident rdf:type owl:Class, owl:NamedIndividual, core:Purpose ;
+    rdfs:subClassOf core:Purpose ;
+    rdfs:label "To identify the incident"@en .
+
+act:CheckingBotnet rdf:type owl:Class, owl:NamedIndividual, core:Purpose ;
+    rdfs:subClassOf core:Purpose ;
+    rdfs:label "Checking botnet"@en .
+
+
+# ==============================================================================
+# FASES DE RESPOSTA A INCIDENTES (NIST SP 800-61)
+# ==============================================================================
+
+act:PreparationPhase rdf:type owl:NamedIndividual, core:IncidentResponsePhase ;
+    rdfs:label "Preparation"@en .
+
+act:DetectionAndAnalysisPhase rdf:type owl:NamedIndividual, core:IncidentResponsePhase ;
+    rdfs:label "Detection and Analysis"@en .
+
+act:ContainmentPhase rdf:type owl:NamedIndividual, core:IncidentResponsePhase ;
+    rdfs:label "Containment"@en .
+
+act:EradicationPhase rdf:type owl:NamedIndividual, core:IncidentResponsePhase ;
+    rdfs:label "Eradication"@en .
+
+act:RecoveryPhase rdf:type owl:NamedIndividual, core:IncidentResponsePhase ;
+    rdfs:label "Recovery"@en .
+
+act:PostIncidentActivityPhase rdf:type owl:NamedIndividual, core:IncidentResponsePhase ;
+    rdfs:label "Post-Incident Activity"@en .

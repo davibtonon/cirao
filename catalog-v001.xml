@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="CIRAO Core" name="https://purl.org/cirao/core" uri="core/cirao_core.ttl"/>
+    <uri id="CIRAO Actions" name="https://purl.org/cirao/actions" uri="actions/cirao_actions.ttl"/>
+</catalog>

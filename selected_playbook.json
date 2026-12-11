@@ -1,0 +1,331 @@
+{
+  "incident": "inc:BotnetIncident",
+  "total_steps": 25,
+  "steps": [
+    {
+      "step": 1,
+      "phase": "Detection and Analysis",
+      "description": "Collect IncidentInformation at Host",
+      "d3fend_technique": "-",
+      "srl_arguments": {
+        "target": "IncidentInformation",
+        "where": "Host",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 2,
+      "phase": "Detection and Analysis",
+      "description": "Collect IncidentInformation at Operating System",
+      "d3fend_technique": "-",
+      "srl_arguments": {
+        "target": "IncidentInformation",
+        "where": "Operating System",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 3,
+      "phase": "Detection and Analysis",
+      "description": "Identify Equipment",
+      "d3fend_technique": "-",
+      "srl_arguments": {
+        "target": "Equipment",
+        "where": null,
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 4,
+      "phase": "Detection and Analysis",
+      "description": "Scan Host using Antivirus",
+      "d3fend_technique": "D3-FA - File Analysis",
+      "srl_arguments": {
+        "target": "Host",
+        "where": null,
+        "how": "Antivirus",
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 5,
+      "phase": "Containment",
+      "description": "Block ExternalAccess at Application",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "ExternalAccess",
+        "where": "Application",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 6,
+      "phase": "Containment",
+      "description": "Block ExternalAccess at Border Firewall",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "ExternalAccess",
+        "where": "Border Firewall",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 7,
+      "phase": "Containment",
+      "description": "Block Internet Access at Application",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "Internet Access",
+        "where": "Application",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 8,
+      "phase": "Containment",
+      "description": "Block Internet Access at Border Firewall",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "Internet Access",
+        "where": "Border Firewall",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 9,
+      "phase": "Containment",
+      "description": "Block Malware Controller IP at Application",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "Malware Controller IP",
+        "where": "Application",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 10,
+      "phase": "Containment",
+      "description": "Block Malware Controller IP at Border Firewall",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "Malware Controller IP",
+        "where": "Border Firewall",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 11,
+      "phase": "Containment",
+      "description": "Open Ticket at User Support Center",
+      "d3fend_technique": "-",
+      "srl_arguments": {
+        "target": "Ticket",
+        "where": "User Support Center",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 12,
+      "phase": "Eradication",
+      "description": "Remove MaliciousScripts at Host",
+      "d3fend_technique": "D3-FE - File Eviction",
+      "srl_arguments": {
+        "target": "MaliciousScripts",
+        "where": "Host",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 13,
+      "phase": "Eradication",
+      "description": "Remove MaliciousScripts at Operating System",
+      "d3fend_technique": "D3-FE - File Eviction",
+      "srl_arguments": {
+        "target": "MaliciousScripts",
+        "where": "Operating System",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 14,
+      "phase": "Eradication",
+      "description": "Remove Malware at Host",
+      "d3fend_technique": "D3-FE - File Eviction",
+      "srl_arguments": {
+        "target": "Malware",
+        "where": "Host",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 15,
+      "phase": "Eradication",
+      "description": "Remove Malware at Operating System",
+      "d3fend_technique": "D3-FE - File Eviction",
+      "srl_arguments": {
+        "target": "Malware",
+        "where": "Operating System",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 16,
+      "phase": "Eradication",
+      "description": "Update Antivirus at Host",
+      "d3fend_technique": "D3-SU - Software Update",
+      "srl_arguments": {
+        "target": "Antivirus",
+        "where": "Host",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 17,
+      "phase": "Eradication",
+      "description": "Update Antivirus at Operating System",
+      "d3fend_technique": "D3-SU - Software Update",
+      "srl_arguments": {
+        "target": "Antivirus",
+        "where": "Operating System",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 18,
+      "phase": "Eradication",
+      "description": "Update Application at Host",
+      "d3fend_technique": "D3-SU - Software Update",
+      "srl_arguments": {
+        "target": "Application",
+        "where": "Host",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 19,
+      "phase": "Eradication",
+      "description": "Update Application at Operating System",
+      "d3fend_technique": "D3-SU - Software Update",
+      "srl_arguments": {
+        "target": "Application",
+        "where": "Operating System",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 20,
+      "phase": "Eradication",
+      "description": "Update Operating System at Host",
+      "d3fend_technique": "D3-SU - Software Update",
+      "srl_arguments": {
+        "target": "Operating System",
+        "where": "Host",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 21,
+      "phase": "Eradication",
+      "description": "Update Operating System at Operating System",
+      "d3fend_technique": "D3-SU - Software Update",
+      "srl_arguments": {
+        "target": "Operating System",
+        "where": "Operating System",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 22,
+      "phase": "Recovery",
+      "description": "Monitor Workstation at Subnet (checking botnet)",
+      "d3fend_technique": "D3-NTA - Network Traffic Analysis",
+      "srl_arguments": {
+        "target": "Workstation",
+        "where": "Subnet",
+        "how": null,
+        "purpose": "Checking botnet",
+        "benefactive": null
+      }
+    },
+    {
+      "step": 23,
+      "phase": "Recovery",
+      "description": "Unblock Host at Border Firewall",
+      "d3fend_technique": "D3-NTF - Network Traffic Filtering",
+      "srl_arguments": {
+        "target": "Host",
+        "where": "Border Firewall",
+        "how": null,
+        "purpose": null,
+        "benefactive": null
+      }
+    },
+    {
+      "step": 24,
+      "phase": "Post-Incident Activity",
+      "description": "Communicate IncidentResolution to CAIS",
+      "d3fend_technique": "-",
+      "srl_arguments": {
+        "target": "IncidentResolution",
+        "where": null,
+        "how": null,
+        "purpose": null,
+        "benefactive": "CAIS"
+      }
+    },
+    {
+      "step": 25,
+      "phase": "Post-Incident Activity",
+      "description": "Guide User at Internet Security Booklet using Guidelines",
+      "d3fend_technique": "-",
+      "srl_arguments": {
+        "target": "User",
+        "where": "Internet Security Booklet",
+        "how": "Guidelines",
+        "purpose": null,
+        "benefactive": null
+      }
+    }
+  ]
+}
